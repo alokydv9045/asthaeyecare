@@ -55,7 +55,7 @@ export default function AboutPage() {
           <div className="lg:col-span-7 space-y-6">
             <div>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#235056]">Dr. K. M. Sharma</h2>
-              <p className="text-sm font-bold text-[#E29547] mt-1">MBBS, MD (Internal Medicine), Fellow in Diabetes Management</p>
+              <p className="text-sm font-bold text-[#E29547] mt-1">Bsc and BAMS</p>
               <p className="text-xs text-[#5C5C5C] font-semibold">Consultant Senior Physician</p>
             </div>
             
@@ -110,8 +110,8 @@ export default function AboutPage() {
           
           <div className="space-y-4 max-w-3xl mx-auto">
             {[
-              { year: "2002", title: "MBBS Graduation", desc: "Graduated with distinctions in Pharmacology and Medicine from Maulana Azad Medical College." },
-              { year: "2006", title: "MD (Internal Medicine)", desc: "Completed post-graduation research on early cardiovascular risk detection." },
+              { year: "2002", title: "Bsc and BAMS Graduation", desc: "Graduated with distinctions in Ayurvedic Medicine and Surgery." },
+              { year: "2006", title: "Advanced Clinical Practice", desc: "Completed extensive clinical practice and research in holistic healthcare." },
               { year: "2010", title: "Establishment of Shivani Clinic", desc: "Founded Shivani Clinic with a vision to provide accessible, patient-centered medical care." },
               { year: "2018", title: "Excellence in Community Health Award", desc: "Recognized for exemplary preventive healthcare drives and diabetes awareness campaigns." },
               { year: "2024", title: "Modernization & Digital Healthcare Integration", desc: "Expanded facility with advanced point-of-care diagnostics and online patient care systems." },

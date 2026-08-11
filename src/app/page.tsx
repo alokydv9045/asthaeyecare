@@ -159,7 +159,7 @@ export default function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#235056]/90 via-transparent to-transparent"></div>
                 <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
                   <p className="text-xl font-serif font-bold">Dr. K. M. Sharma</p>
-                  <p className="text-xs text-[#E29547] font-semibold">MBBS, MD (Internal Medicine), Fellow in Diabetes Management</p>
+                  <p className="text-xs text-[#E29547] font-semibold">Bsc and BAMS</p>
                   <p className="text-[11px] text-cyan-100">Registration: MCI-384920 / DMC-78192</p>
                 </div>
               </div>
@@ -190,7 +190,7 @@ export default function HomePage() {
                 
                 <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#235056] font-semibold">
                   <div className="flex items-center gap-2 p-3 bg-[#F0F4F4] rounded-xl border border-[#235056]/10">
-                    <Award className="w-4 h-4 text-[#E29547]" /> 22+ Years Senior MD Practice
+                    <Award className="w-4 h-4 text-[#E29547]" /> 22+ Years Senior Practice
                   </div>
                   <div className="flex items-center gap-2 p-3 bg-[#F0F4F4] rounded-xl border border-[#235056]/10">
                     <CircleCheck className="w-4 h-4 text-[#235056]" /> 45,000+ Patients Healed
@@ -238,7 +238,7 @@ export default function HomePage() {
               <div className="w-12 h-12 rounded-2xl bg-[#F0F4F4] border border-[#235056]/10 flex items-center justify-center mb-4">
                 <UserCheck className="w-6 h-6 text-[#235056]" />
               </div>
-              <h3 className="text-lg font-bold font-serif text-[#235056] mb-2">Direct MD Physician Care</h3>
+              <h3 className="text-lg font-bold font-serif text-[#235056] mb-2">Direct Physician Care</h3>
               <p className="text-xs sm:text-sm text-[#5C5C5C] leading-relaxed">Every consultation is personally conducted by Dr. K. M. Sharma (22+ years exp.), ensuring senior doctor expertise.</p>
             </div>
             
