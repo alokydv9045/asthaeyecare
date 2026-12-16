@@ -1,14 +1,21 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from "next";
+import { CLINIC_INFO } from "@/config/clinic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://shivaniclinic.in'
-  
-  const routes = ['', '/about', '/services', '/gallery', '/appointment', '/contact']
-  
+  const routes = [
+    "",
+    "/about",
+    "/services",
+    "/gallery",
+    "/appointment",
+    "/contact",
+    "/faq",
+  ];
+
   return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
+    url: `${CLINIC_INFO.siteUrl}${route}`,
     lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: route === '' ? 1 : 0.8,
-  }))
+    changeFrequency: "weekly",
+    priority: route === "" ? 1 : 0.8,
+  }));
 }

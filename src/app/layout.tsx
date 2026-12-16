@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWidgets } from "@/components/layout/FloatingWidgets";
 import { Toaster } from "@/components/ui/toast";
+import { CLINIC_INFO, EYECARE_STOCK_IMAGES } from "@/config/clinic";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -20,101 +21,109 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://shivaniclinic.in'),
+  metadataBase: new URL(CLINIC_INFO.siteUrl),
   title: {
-    default: "Shivani Clinic | Best Doctor in Town — Dr. K. M. Sharma",
-    template: "%s | Shivani Clinic — Dr. K. M. Sharma",
+    default: `${CLINIC_INFO.name} | ${CLINIC_INFO.specialty}`,
+    template: `%s | ${CLINIC_INFO.name}`,
   },
-  description: "Shivani Clinic provides world-class, comprehensive medical care. Book your consultation with Dr. K. M. Sharma for expert internal medicine, pediatrics, and preventive healthcare.",
-  keywords: ["best clinic near me", "Dr. K. M. Sharma", "Shivani Clinic", "physician", "internal medicine", "pediatrics clinic", "family doctor", "health checkup", "medical consultation"],
-  authors: [{ name: "Dr. K. M. Sharma" }],
-  creator: "Shivani Clinic",
-  publisher: "Shivani Clinic",
+  description:
+    "Astha Eye Care Center offers expert Eye Care & Ophthalmology services including computerized eye testing, slit-lamp diagnostics, cataract & glaucoma screening, myopia care, and prescription eyewear.",
+  keywords: [
+    "Astha Eye Care Center",
+    "Eye Care and Ophthalmology",
+    "eye clinic near me",
+    "computerized eye testing",
+    "cataract evaluation",
+    "glaucoma screening",
+    "myopia control",
+    "eye care Gajraula",
+    "Astha Eye Care Center Gajraula",
+    "slit lamp eye exam",
+  ],
+  authors: [{ name: CLINIC_INFO.name }],
+  creator: CLINIC_INFO.name,
+  publisher: CLINIC_INFO.name,
   robots: {
     index: true,
     follow: true,
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   alternates: {
-    canonical: '/',
+    canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "/",
-    siteName: "Shivani Clinic",
-    title: "Shivani Clinic | Trusted Medical Care by Dr. K. M. Sharma",
-    description: "Book an appointment for expert medical care. Over 22 years of trusted clinical excellence.",
+    siteName: CLINIC_INFO.name,
+    title: `${CLINIC_INFO.name} | ${CLINIC_INFO.specialty}`,
+    description:
+      "Comprehensive eye exams, computerized autorefractometry, slit-lamp diagnostics, glaucoma & cataract care. Call +91 7906769972.",
     images: [
       {
-        url: "/clinic-overview.jpg",
+        url: EYECARE_STOCK_IMAGES.digitalEyeLab,
         width: 1200,
         height: 630,
-        alt: "Shivani Clinic Facility",
+        alt: `${CLINIC_INFO.name} — ${CLINIC_INFO.specialty}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shivani Clinic | Trusted Medical Care by Dr. K. M. Sharma",
-    description: "Expert medical care, diagnostics, and family healthcare.",
-    images: ["/clinic-overview.jpg"],
+    title: `${CLINIC_INFO.name} | ${CLINIC_INFO.specialty}`,
+    description:
+      "Precision computerized vision testing, cataract & glaucoma screening, and optical care.",
+    images: [EYECARE_STOCK_IMAGES.digitalEyeLab],
   },
 };
 
-// JSON-LD Structured Data for Local Medical Clinic
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
-  "name": "Shivani Clinic",
-  "image": "https://shivaniclinic.in/clinic-overview.jpg",
-  "url": "https://shivaniclinic.in",
-  "telephone": "+919876543210",
-  "email": "info@shivaniclinic.in",
-  "address": {
+  name: CLINIC_INFO.name,
+  description:
+    "Specialized Eye Care & Ophthalmology clinic offering computerized autorefraction, slit-lamp biomicroscopy, glaucoma screening, myopia management, and optical consultation.",
+  image: `${CLINIC_INFO.siteUrl}${EYECARE_STOCK_IMAGES.digitalEyeLab}`,
+  url: CLINIC_INFO.siteUrl,
+  telephone: CLINIC_INFO.phoneDisplay,
+  email: CLINIC_INFO.email,
+  address: {
     "@type": "PostalAddress",
-    "streetAddress": "Nakatiya, Shajanpur Road",
-    "addressLocality": "Bareilly",
-    "addressRegion": "Uttar Pradesh",
-    "postalCode": "243001",
-    "addressCountry": "IN"
+    streetAddress: "Dhanaura Rd",
+    addressLocality: "Gajraula",
+    addressRegion: "Uttar Pradesh",
+    postalCode: "244235",
+    addressCountry: "IN",
   },
-  "medicalSpecialty": [
-    "Internal Medicine",
-    "Pediatrics",
-    "Primary Care",
-    "Preventive Care"
+  medicalSpecialty: [
+    "Ophthalmology",
+    "Optometry",
+    "Glaucoma Screening",
+    "Cataract Care",
+    "Pediatric Vision",
   ],
-  "employee": [
-    {
-      "@type": "Physician",
-      "name": "Dr. K. M. Sharma",
-      "jobTitle": "Senior Consultant Physician",
-      "medicalSpecialty": "Internal Medicine"
-    }
-  ],
-  "openingHoursSpecification": [
+  openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
+      dayOfWeek: [
         "Monday",
         "Tuesday",
         "Wednesday",
         "Thursday",
         "Friday",
-        "Saturday"
+        "Saturday",
       ],
-      "opens": "09:00",
-      "closes": "20:00"
-    }
+      opens: "09:00",
+      closes: "19:00",
+    },
   ],
-  "priceRange": "$$"
+  priceRange: "$$",
 };
 
 export default function RootLayout({
@@ -131,13 +140,12 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${lora.variable} antialiased min-h-screen flex flex-col font-sans`}>
+        className={`${inter.variable} ${lora.variable} antialiased min-h-screen flex flex-col font-sans`}
+      >
         <Toaster>
           <TopBar />
           <Navbar />
-          <main className="flex-1">
-            {children}
-          </main>
+          <main className="flex-1">{children}</main>
           <Footer />
           <FloatingWidgets />
         </Toaster>

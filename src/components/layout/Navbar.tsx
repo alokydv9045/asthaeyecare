@@ -4,8 +4,9 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Phone, X, HeartPulse } from "lucide-react";
+import { Menu, Phone, Eye } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CLINIC_INFO } from "@/config/clinic";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -33,23 +34,27 @@ export function Navbar() {
         "sticky top-0 z-50 w-full transition-all duration-300",
         scrolled
           ? "bg-background/95 backdrop-blur-md border-b border-border/50 shadow-sm"
-          : "bg-transparent border-b border-transparent"
+          : "bg-background/80 backdrop-blur-sm border-b border-border/20"
       )}
     >
       <div className="container flex h-16 md:h-18 max-w-screen-xl items-center justify-between mx-auto px-4 md:px-6">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-lg bg-[#235056] flex items-center justify-center transition-transform group-hover:scale-105">
-            <HeartPulse className="w-6 h-6 text-[#E29547] animate-heartbeat" />
+          <div className="w-9 h-9 rounded-lg bg-[#235056] flex items-center justify-center transition-transform group-hover:scale-105 shadow-xs">
+            <Eye className="w-5 h-5 text-[#E29547]" />
           </div>
           <div className="flex flex-col">
-            <span className="font-heading text-lg font-bold text-primary leading-tight">Shivani Clinic</span>
-            <span className="text-[10px] text-muted-foreground leading-tight hidden sm:block">Dr. K. M. Sharma</span>
+            <span className="font-heading text-base sm:text-lg font-bold text-primary leading-tight">
+              {CLINIC_INFO.name}
+            </span>
+            <span className="text-[10px] text-muted-foreground leading-tight hidden sm:block">
+              {CLINIC_INFO.specialty}
+            </span>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -72,37 +77,44 @@ export function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden lg:flex items-center gap-3">
           <Button asChild variant="ghost" size="sm" className="text-muted-foreground gap-1.5">
-            <a href="tel:+919876543210">
-              <Phone className="size-3.5" />
-              <span className="hidden xl:inline">+91 98765 43210</span>
+            <a href={CLINIC_INFO.phoneHref}>
+              <Phone className="size-3.5 text-primary" />
+              <span className="hidden xl:inline">{CLINIC_INFO.phoneDisplay}</span>
               <span className="xl:hidden">Call</span>
             </a>
           </Button>
-          <Button asChild size="default" className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-sm font-semibold px-5">
-            <Link href="/appointment">Book Appointment</Link>
+          <Button
+            asChild
+            size="default"
+            className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-sm font-semibold px-5"
+          >
+            <Link href="/appointment">Book Eye Checkup</Link>
           </Button>
         </div>
 
         {/* Mobile Menu */}
         <div className="flex lg:hidden items-center gap-2">
-          <Button asChild variant="ghost" size="icon" className="text-primary">
-            <a href="tel:+919876543210">
+          <Button asChild variant="ghost" size="icon" className="text-primary" aria-label="Call clinic">
+            <a href={CLINIC_INFO.phoneHref}>
               <Phone className="size-4" />
             </a>
           </Button>
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger
-              className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
-            >
+            <SheetTrigger className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}>
               <Menu className="size-5" />
               <span className="sr-only">Open menu</span>
             </SheetTrigger>
             <SheetContent side="right" className="w-72 p-0">
               <div className="flex flex-col h-full">
                 <div className="flex items-center justify-between p-4 border-b">
-                  <span className="font-heading font-bold text-primary">Menu</span>
+                  <div className="flex items-center gap-2">
+                    <Eye className="size-4 text-[#E29547]" />
+                    <span className="font-heading font-bold text-primary">
+                      {CLINIC_INFO.shortName}
+                    </span>
+                  </div>
                 </div>
-                <nav className="flex-1 overflow-y-auto py-4 px-3">
+                <nav className="flex-1 overflow-y-auto py-4 px-3" aria-label="Mobile navigation">
                   {navLinks.map((link) => (
                     <Link
                       key={link.href}
@@ -119,13 +131,19 @@ export function Navbar() {
                     </Link>
                   ))}
                 </nav>
-                <div className="p-4 border-t">
+                <div className="p-4 border-t space-y-2">
+                  <a
+                    href={CLINIC_INFO.phoneHref}
+                    className="flex items-center justify-center gap-2 text-xs font-semibold text-primary py-2"
+                  >
+                    <Phone className="size-3.5" /> {CLINIC_INFO.phoneDisplay}
+                  </a>
                   <Button
                     asChild
                     className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-semibold h-12 text-base"
                     onClick={() => setMobileOpen(false)}
                   >
-                    <Link href="/appointment">Book Appointment</Link>
+                    <Link href="/appointment">Book Eye Checkup</Link>
                   </Button>
                 </div>
               </div>
